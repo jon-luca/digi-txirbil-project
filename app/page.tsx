@@ -24,14 +24,14 @@ export default function Home() {
   ];
 
   const maquinas = [
-    ["TC-01", "Torno CNC 2 ejes", "2012", "2 turnos"],
-    ["TC-02", "Torno CNC herramienta motorizada", "2019", "3 turnos"],
-    ["TC-03", "Torno CNC cabezal móvil", "2021", "3 turnos"],
-    ["CM-01", "Centro mecanizado vertical 3 ejes", "2015", "2 turnos"],
-    ["CM-02", "Centro mecanizado vertical 3 ejes", "2020", "3 turnos"],
-    ["CM-03", "Centro de mecanizado 5 ejes", "2009", "3 turnos"],
-    ["RE-01", "Rectificadora cilíndrica CNC", "2014", "2 turnos"],
-    ["FC-01", "Fresadora convencional", "1998", "1 turno"],
+    ["TC-01", "Torno CNC 2 ejes", "2012", "45", "2 turnos"],
+    ["TC-02", "Torno CNC con herramienta motorizada", "2019", "55", "3 turnos"],
+    ["TC-03", "Torno CNC de cabezal móvil", "2021", "60", "3 turnos"],
+    ["CM-01", "Centro de mecanizado vertical 3 ejes", "2015", "50", "2 turnos"],
+    ["CM-02", "Centro de mecanizado vertical 3 ejes", "2020", "55", "3 turnos"],
+    ["CM-03", "Centro de mecanizado 5 ejes", "2009", "85", "3 turnos"],
+    ["RE-01", "Rectificadora cilíndrica CNC", "2014", "60", "2 turnos"],
+    ["FC-01", "Fresadora convencional", "1998", "35", "1 turno"],
   ];
 
   return (
@@ -158,18 +158,39 @@ export default function Home() {
           </div>
 
           <div className="mt-8 overflow-hidden rounded-xl border bg-card shadow-sm">
-            <div className="overflow-x-auto">
+            <div className="divide-y md:hidden">
+              {maquinas.map(([codigo, nombre, año, costeHora, turnos]) => (
+                <article key={codigo} className="p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="rounded-md bg-slate-950 px-2 py-1 font-mono text-xs font-bold text-amber-400">
+                        {codigo}
+                      </span>
+                      <h3 className="mt-3 font-semibold">{nombre}</h3>
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold">
+                      {costeHora} €/h
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    {año} · {turnos}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className="border-b bg-muted/60 text-xs uppercase tracking-wider text-muted-foreground">
                   <tr>
                     <th className="px-5 py-4 font-semibold">Código</th>
                     <th className="px-5 py-4 font-semibold">Máquina</th>
                     <th className="px-5 py-4 font-semibold">Año</th>
+                    <th className="px-5 py-4 text-right font-semibold">Coste/h</th>
                     <th className="px-5 py-4 text-right font-semibold">Turnos</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
-                  {maquinas.map(([codigo, nombre, año, turnos]) => (
+                  {maquinas.map(([codigo, nombre, año, costeHora, turnos]) => (
                     <tr key={codigo} className="transition hover:bg-muted/50">
                       <td className="px-5 py-4">
                         <span className="rounded-md bg-slate-950 px-2 py-1 font-mono text-xs font-bold text-amber-400">
@@ -178,6 +199,7 @@ export default function Home() {
                       </td>
                       <td className="px-5 py-4 font-medium">{nombre}</td>
                       <td className="px-5 py-4 text-muted-foreground">{año}</td>
+                      <td className="px-5 py-4 text-right">{costeHora} €/h</td>
                       <td className="px-5 py-4 text-right font-semibold">{turnos}</td>
                     </tr>
                   ))}
